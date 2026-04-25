@@ -1,7 +1,7 @@
-# LND `encrypted_bytes` — Smite Quick Start Coverage Report
+# CLN Dual-Funding — Smite Coverage Report
 
-Hosted Go source-coverage report from a Smite Quick Start fuzzing campaign:
-**target** `lnd`, **scenario** `encrypted_bytes`, **mode** AFL++ Nyx (KVM-accelerated snapshot fuzzing).
+Hosted LLVM source-based coverage report from a Smite Quick Start fuzzing campaign:
+**target** `cln`, **scenario** `dual_funding`, **mode** AFL++ Nyx (KVM-accelerated snapshot fuzzing).
 
 Submitted as Test 1 of the Summer of Bitcoin 2026 Smite competency test by **Kotesh Murugan**.
 
@@ -13,28 +13,23 @@ Submitted as Test 1 of the Summer of Bitcoin 2026 Smite competency test by **Kot
 
 | Metric | Value |
 | --- | --- |
-| Target / scenario | `lnd` × `encrypted_bytes` |
+| Target / scenario | `cln` × `dual_funding` |
 | Fuzzer | AFL++ 4.41a, Nyx mode |
 | Host | GCP `n2-standard-4` (4 vCPUs, 16 GB RAM, nested KVM) |
-| Run time | ~12 hours |
-| Cycles done | 34 |
-| Corpus inputs | 726 |
-| Edges discovered | 25,216 |
-| Stability | 95.75% |
-| Crashes | 0 |
-| Hangs | 0 |
+| Function coverage | 36.17% (3009 / 8320) |
+| Line coverage | 24.51% (33896 / 138286) |
+| Region coverage | 25.47% (35061 / 137664) |
+| Branch coverage | 17.52% (9186 / 52446) |
 
 ## How the report was generated
 
-After the AFL++ Nyx campaign finished, the saved corpus was replayed through a coverage-instrumented build of `lnd` using Smite's `scripts/coverage-report.sh`:
+After the AFL++ Nyx campaign finished, the saved corpus was replayed through a coverage-instrumented build of `cln` using Smite's `scripts/coverage-report.sh`:
 
 ```sh
 PARALLEL=8 ./scripts/coverage-report.sh \
-    lnd encrypted_bytes \
-    findings/lnd-encrypted_bytes/default/queue \
-    ./lnd-encrypted_bytes-coverage
+    cln dual_funding \
+    findings/cln-dual_funding/default/queue \
+    ./cln-dual_funding-coverage
 ```
 
-The script builds a coverage docker image, replays each corpus input through it, merges the resulting Go coverage data with `go tool covdata`, and renders a single-page HTML report.
-
-The full report is the `index.html` file in this repository.
+The script builds a coverage docker image, replays each corpus input through it, merges the resulting `*.profraw` data with `llvm-profdata`, and renders the per-file LLVM coverage report rooted at `index.html`.
